@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}ویرایش وظیفه — فهرست‌کار{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>ویرایش وظیفه</h2>
+  <form method="post" action="{{ url_for('edit_task', task_id=task['id']) }}">
+    <label for="title">عنوان <span class="req">*</span></label>
+    <input id="title" name="title" type="text" maxlength="{{ max_title }}"
+           value="{{ form.title or '' }}" required>
+
+    <label for="description">توضیحات (اختیاری)</label>
+    <textarea id="description" name="description" rows="4"
+              maxlength="{{ max_desc }}">{{ form.description or '' }}</textarea>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">ذخیره تغییرات</button>
+      <a class="btn" href="{{ url_for('index') }}">انصراف</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
