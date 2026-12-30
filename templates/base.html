@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}فهرست‌کار{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-mark">✓</span> فهرست‌کار
+    </a>
+    <span class="tagline">کارهای امروزت، یک‌جا</span>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<div class="alert success" role="status">{{ m }}</div>{% endfor %}
+    {% endwith %}
+
+    {% if errors %}
+      <div class="alert error" role="alert">
+        <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">پروژه درس مهندسی نرم‌افزار — علی نقی‌پور و ارشیا وحدتی</footer>
+</body>
+</html>
